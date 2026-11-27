@@ -13,5 +13,8 @@ def create_task(body: TaskSchema, db: Session):
     db.add(new_task)
     db.commit()
     db.refresh(new_task)
-    
-    return {"status": "Task Created Successfully..."}
+
+    return {
+        "status": "Task Created Successfully...",
+        "data": new_task
+            }
